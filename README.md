@@ -1,25 +1,52 @@
-# Deskripsi:
-Buat aplikasi Todo List sederhana yang berjalan di Command Line Interface (CLI).
-Aplikasi harus mampu menambah, melihat, mengedit, dan menghapus task.
+# Description:
+Create a simple Todo List application that runs in Command Line Interface (CLI).
+The application must be able to add, view, edit, and delete tasks.
 
-## Kriteria Minimum:
-1. Menampilkan daftar task yang sudah disimpan
-2. Menambah task baru
-3. Menghapus task berdasarkan ID atau urutan
-4. Menandai task sebagai selesai
+## Minimum Requirements:
+1. Display list of saved tasks 
+2. Add new tasks 
+3. Delete tasks by ID or order
+4. Mark tasks as completed
 
 ## Teknologi:
-- Bahasa: Python
-- File penyimpanan: Bisa menggunakan file .txt atau .json (opsional: SQLite untuk level lanjut)
+- Language: Python
+- Database: PostgreSQL
 
-## Poin Tambahan (Optional Feature untuk nilai tambahan):
-1. Menyimpan data secara permanen ke file
-2. Fitur filter (misalnya: tampilkan hanya task yang belum selesai)
-3. Tampilan CLI yang user-friendly (menggunakan tabulate, rich, dll.)
-4. Struktur kode bersih dengan fungsi dan modularisasi dengan OOP
-5. Penanganan error saat input
+## Bonus Features (Optional features for extra points):
+1. Permanent data storage to files
+2. Filter features (e.g., display only incomplete tasks)
+3. User-friendly CLI display (using tabulate, rich, etc.)
+4. Clean code structure with functions and OOP modularization
+5. Error handling for user input
 
 ## Note
 1. Logging module -> tracking events that happen when some software runs.
 2. SQLAlchemy is perfect for the situations when a developer does not only need an ORM to interact with the database, but would also like the comfort of choosing the database type.
 3. psycopg2 will suit well for developers who are in search of simple and efficient instrument that works specifically with PostgreSQL.
+
+# How to Run the Application
+## Database Configuration
+Rename db_config_exp.py file to db_config.py and adjust it according to your created database:
+
+## Create Virtual Environment
+```angular2html
+# Create virtual environment
+python -m venv venv         #windows
+python3 -m venv venv        #mac/linux
+# Activate virtual environment
+venv\Scripts\activate       #windows
+source venv/bin/activate    #mac/linux
+```
+
+## Install Dependencies
+```angular2html
+pip install -r requirements.txt
+```
+
+## Run the Program
+```angular2html
+# Create database tables
+python database.py
+# Run the todo application
+python todo.py
+```
