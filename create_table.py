@@ -1,15 +1,17 @@
+from pathlib import Path
 import psycopg2
-from db_config import hostname, username, password, port_id, database
+import todo
 
 def create_tables():
     conn = None
+    config = todo.load_config(Path.cwd() / "env.conf")
     try:
         conn = psycopg2.connect(
-            host=hostname,
-            database=database,
-            user=username,
-            password=password,
-            port=port_id
+            database=config["database"],
+            user=config["username"],
+            password=config["password"],
+            host=config["hostname"],
+            port=config["port"]
         )
 
         with conn, conn.cursor() as cursor:
@@ -33,6 +35,8 @@ def create_tables():
         if conn:
             conn.rollback()
     finally:
+        if cursor is not None:
+            cursor.close()
         if conn is not None:
             conn.close()
 

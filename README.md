@@ -26,7 +26,7 @@ The application must be able to add, view, edit, and delete tasks.
 
 # How to Run the Application
 ## Database Configuration
-Rename db_config_exp.py file to db_config.py and adjust it according to your created database:
+Rename env.conf.example file to env.conf and adjust it according to your created database
 
 ## Create Virtual Environment
 ```angular2html
